@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Exception;
+
+enum ErrorCode: int
+{
+    case THERE_ARE_NO_DOMAINS = 1001;
+    case UNAUTHORIZED_TO_CREATE_DOMAINS = 1002;
+    case DOMAIN_NOT_AVAILABLE = 1003;
+
+    case EMAIL_BOX_QUOTA_EXCEEDED = 2001;
+    case EMAIL_BOX_PREFIX_TAKEN = 2002;
+    case EMAIL_BOX_NOT_FOUND = 2003;
+    case EMAIL_BOX_ACCESS_DENIED = 2004;
+    case EMAIL_BOX_PREFIX_REQUIRES_LOGIN = 2005;
+
+    case RATE_LIMIT_EXCEEDED = 4290;
+}

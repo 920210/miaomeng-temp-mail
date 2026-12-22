@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}页面不存在 - {{ site_name() }}{% endblock %}
+
+{% block meta_description %}这个页面不存在或已被移除。返回 {{ site_name() }} 首页，一键获取免费临时邮箱。{% endblock %}
+
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block canonical %}{{ site_url(path('app_home')) }}{% endblock %}
+
+{% block body %}
+    <section class="hero is-dark">
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                <span class="icon is-large mb-4"><i class="fas fa-cat fa-3x" style="color: var(--mm-gold);"></i></span>
+                <p class="title mb-2" style="font-size: 5rem; line-height: 1; color: var(--mm-gold-bright);">404</p>
+                <h1 class="title is-3" style="color: var(--mm-gold-bright);">页面不存在喵～</h1>
+                <div class="columns is-centered">
+                    <div class="column is-7">
+                        <p class="mm-muted is-size-5">你访问的地址不存在或已被移除。回到首页还能继续收信。</p>
+                    </div>
+                </div>
+                <div class="buttons is-centered mt-4">
+                    <a class="button is-primary is-medium" href="{{ path('app_home') }}">
+                        <span class="icon"><i class="fas fa-home"></i></span>
+                        <span>返回首页</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

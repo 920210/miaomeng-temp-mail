@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {% set pageTitle %}{% block title %}{{ site_name() }} - 免费临时邮箱{% endblock %}{% endset %}
+        {% set pageDescription %}{% block meta_description %}{{ site_name() }}：打开即用的免费临时邮箱，无需注册，自动提取验证码并支持一键复制，邮箱地址永久保留，登录后还可拥有私人专属邮箱。{% endblock %}{% endset %}
+        {% set canonicalUrl %}{% block canonical %}{{ site_url(path(app.request.attributes.get('_route'), app.request.attributes.get('_route_params'))) }}{% endblock %}{% endset %}
+        {% set ogImage %}{% block og_image %}{{ site_url(asset('images/og-image.png')) }}{% endblock %}{% endset %}
+        <title>{{ pageTitle }}</title>
+        <meta name="description" content="{{ pageDescription }}">
+        {% block robots %}{% endblock %}
+        <link rel="canonical" href="{{ canonicalUrl }}">
+        <meta property="og:site_name" content="{{ site_name() }}">
+        <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+        <meta property="og:title" content="{{ pageTitle }}">
+        <meta property="og:description" content="{{ pageDescription }}">
+        <meta property="og:url" content="{{ canonicalUrl }}">
+        <meta property="og:image" content="{{ ogImage }}">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ pageTitle }}">
+        <meta name="twitter:description" content="{{ pageDescription }}">
+        <meta name="twitter:image" content="{{ ogImage }}">
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        <link rel="manifest" href="/site.webmanifest">
+        <meta name="theme-color" content="#0b0a09">
+        {% block stylesheets %}
+            {{ encore_entry_link_tags('app') }}
+        {% endblock %}
+
+        {% block javascripts %}
+            {{ encore_entry_script_tags('app') }}
+        {% endblock %}
+
+        {% block structured_data %}{% endblock %}
+
+        {% set posthogToken = app.request.server.get('POSTHOG_TOKEN') %}
+        {% set posthogApiHost = app.request.server.get('POSTHOG_API_HOST') %}
+        {% set posthogUiHost = app.request.server.get('POSTHOG_UI_HOST') %}
+        {% if posthogToken and posthogApiHost %}
+            <script>
+                {% verbatim %}!function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!1,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!1,writable:!0,value:function(){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),o="mu yu bu Su init Vu Gu zu Uu Ku il Wu Yu ju rh oh ah uh hh dh capture getExtension Zu pu gh calculateEventProperties ph register register_once register_for_session unregister unregister_for_session Hu mh getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveys onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync wh identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags kh shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty yh ih createPersonProfile setInternalOrTestUser bh xu Cu opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing th debug nl Os getPageViewId captureTraceFeedback captureTraceMetric Du".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);{% endverbatim %}
+                posthog.init('{{ posthogToken|e('js') }}', {
+                    api_host: '{{ posthogApiHost|e('js') }}',
+                    {% if posthogUiHost %}
+                    ui_host: '{{ posthogUiHost|e('js') }}',
+                    {% endif %}
+                    defaults: '2026-05-30',
+                    person_profiles: 'identified_only',
+                })
+            </script>
+        {% endif %}
+
+        {% set googleAnalyticsId = app.request.server.get('GOOGLE_ANALYTICS_ID') %}
+        {% if googleAnalyticsId %}
+            <script async src="https://www.googletagmanager.com/gtm.js?id={{ googleAnalyticsId|url_encode }}"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+            </script>
+        {% endif %}
+    </head>
+    <body>
+    {% include 'navbar.html.twig' %}
+    {% block body %}{% endblock %}
+    {% include 'footer.html.twig' %}
+    {% include 'cookie_popup.html.twig' %}
+    </body>
+</html>

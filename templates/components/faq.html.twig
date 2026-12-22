@@ -1,0 +1,78 @@
+{% set answerWhatIsIt %}
+    <p>
+        {{ site_name() }} 是一个免费的临时邮箱服务。打开页面就会立即获得一个可收信的一次性邮箱地址，
+        邮件通过实时连接自动出现在页面上，验证码还会被自动识别出来，点一下就能复制。
+        无需注册、无需密码、无需安装任何软件。
+    </p>
+{% endset %}
+
+{% set answerHowItWorks %}
+    <p>
+        把上方生成的地址粘贴到需要邮箱的网站或 App，然后在本页面等待邮件即可。收件箱会自动刷新，
+        新邮件到达后会自动显示；验证码会以醒目的样式标出，并支持一键复制。
+        想换地址就点「换一个地址」；已有地址可以直接在「免注册找回」里输入地址找回。
+    </p>
+{% endset %}
+
+{% set answerRetention %}
+    <p>
+        邮件本身只会保留约 48 小时，之后会自动清除；但<strong>邮箱地址本身永不过期</strong>，不会被回收或分配给别人，
+        随时可以通过地址找回。重要邮件请在清理前自行保存。
+    </p>
+{% endset %}
+
+{% set answerPrivate %}
+    <p>
+        使用 <a href="/connect/linuxdo">LINUX DO 登录</a> 后，你可以拥有最多 {{ account.quotaLimit }} 个私人邮箱：
+        支持自定义前缀、只对你自己可见，其他未登录用户无法查看。
+        未登录时生成的公开地址没有密码保护，任何知道地址的人都能打开收件箱，因此不要用来接收银行、账号找回等敏感邮件。
+    </p>
+{% endset %}
+
+{% set answerQuota %}
+    <p>
+        登录用户默认拥有 {{ account.quotaLimit }} 个私人邮箱额度。每生成一个新地址占用 1 个额度；
+        删除后的邮箱会显示为「已删除」，已占用的额度不返还；已删除的邮箱会保留在「我的私人邮箱」列表中，可以随时点击「复活」恢复它。
+    </p>
+{% endset %}
+
+{% set answerRejected %}
+    <p>
+        部分网站会屏蔽临时邮箱域名以减少批量注册。如果当前域名被拒绝，可以换一个地址或换一个域名重试；
+        能否注册成功取决于对方站点的风控策略，本站不做承诺。
+    </p>
+{% endset %}
+
+{% set faqs = [
+    {question: site_name() ~ ' 是什么？', answer: answerWhatIsIt},
+    {question: '临时邮箱怎么用？', answer: answerHowItWorks},
+    {question: '邮箱和邮件会保留多久？', answer: answerRetention},
+    {question: '私人邮箱和公开地址有什么区别？', answer: answerPrivate},
+    {question: '私人邮箱额度怎么算？', answer: answerQuota},
+    {question: '为什么有些网站会拒绝临时邮箱？', answer: answerRejected},
+] %}
+
+<section class="section pt-0">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-8">
+                <h2 class="title is-4 has-text-centered mm-section-title">常见问题</h2>
+
+                {% for faq in faqs %}
+                    <h3 class="title is-5 mt-5">{{ faq.question }}</h3>
+                    <div class="content">{{ faq.answer }}</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="application/ld+json">{{ {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs|map(faq => {
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {'@type': 'Answer', text: faq.answer|trim},
+    }),
+}|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }}</script>

@@ -1,0 +1,55 @@
+<nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="container">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="/">
+                <span class="mm-brand">
+                    <span class="cat-dot"><i class="fas fa-cat"></i></span>
+                    <span>{{ site_name() }}</span>
+                </span>
+            </a>
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="mainNavbar">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <div id="mainNavbar" class="navbar-menu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="/">首页</a>
+                <a class="navbar-item" href="/blog">博客</a>
+                <a class="navbar-item" href="{{ path('app_contact') }}">联系</a>
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item">
+                    <div class="buttons">
+                        {% if app.user %}
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <a class="button is-small is-light" href="/admin"><strong>后台</strong></a>
+                            {% endif %}
+                            <a class="button is-small mm-btn-ghost" href="{{ logout_path() }}">退出登录</a>
+                        {% else %}
+                            {% if linuxdo_login_enabled() %}
+                                <a class="button is-small is-primary" href="{{ path('app_connect_linuxdo') }}">
+                                    <span class="icon"><i class="fas fa-right-to-bracket"></i></span>
+                                    <span>LINUX DO 登录</span>
+                                </a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+<script>
+    var burgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+    burgers.forEach(function (el) {
+        el.addEventListener('click', function () {
+            const target = el.dataset.target;
+            const $target = document.getElementById(target);
+            el.classList.toggle('is-active');
+            $target.classList.toggle('is-active');
+        });
+    });
+</script>

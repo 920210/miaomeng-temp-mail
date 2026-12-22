@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}登录 - {{ site_name() }}{% endblock %}
+
+{% block meta_description %}登录你的 {{ site_name() }} 账号。{% endblock %}
+
+{% block robots %}<meta name="robots" content="noindex, nofollow">{% endblock %}
+
+{% block body %}
+    <div class="section">
+        <div class="container" style="max-width: 440px;">
+            <div class="box">
+                {% if error %}
+                    <div class="mm-alert mm-alert-error">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                {% if app.user %}
+                    <div class="notification is-info is-light">
+                        已登录为 <strong>{{ app.user.displayName ?: app.user.userIdentifier }}</strong>，
+                        <a href="{{ logout_path() }}">退出登录</a>
+                    </div>
+                {% else %}
+                    <h1 class="title is-4 has-text-centered mm-section-title">登录</h1>
+
+                    {% if linuxdo_login_enabled() %}
+                        <div class="has-text-centered mb-5">
+                            <a class="button is-primary is-medium is-fullwidth" href="{{ path('app_connect_linuxdo') }}">
+                                <span class="icon"><i class="fas fa-right-to-bracket"></i></span>
+                                <span>使用 LINUX DO Connect 登录</span>
+                            </a>
+                            <p class="mm-hint mt-2">登录后自动拥有 {{ '10' }} 个私人专属邮箱，支持自定义前缀与仅自己可见。</p>
+                        </div>
+                        <hr>
+                    {% endif %}
+
+                    <h2 class="title is-6 has-text-centered mm-muted">管理员 / 邮箱密码登录</h2>
+                    <form method="post">
+                        <div class="field">
+                            <label class="label" for="username">邮箱</label>
+                            <div class="control">
+                                <input class="input" type="email" value="{{ last_username }}" name="_username" id="username" autocomplete="email" required autofocus>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label class="label" for="password">密码</label>
+                            <div class="control">
+                                <input class="input" type="password" name="_password" id="password" autocomplete="current-password" required>
+                            </div>
+                        </div>
+
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                        <div class="field">
+                            <label class="checkbox mm-muted">
+                                <input type="checkbox" name="_remember_me" id="_remember_me">
+                                记住我
+                            </label>
+                        </div>
+
+                        <div class="field">
+                            <button class="button is-primary is-fullwidth is-medium" type="submit">登录</button>
+                        </div>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

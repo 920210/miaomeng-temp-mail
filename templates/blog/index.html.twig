@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{% if page > 1 %}Temporary Email Blog - Page {{ page }} - 喵盟临时邮箱{% else %}Temporary Email Blog: Privacy Tips and Spam Fixes - 喵盟临时邮箱{% endif %}{% endblock %}
+
+{% block meta_description %}Guides on email privacy, stopping spam and using disposable temporary inboxes safely, written by the open source 喵盟临时邮箱 team.{% endblock %}
+
+{% block canonical %}{{ site_url(path('app_blog', page > 1 ? {page: page} : {})) }}{% endblock %}
+
+{% block body %}
+    <section id="blog" class="section">
+        <div class="container">
+            <h1 class="title is-3 has-text-centered">The Temporary Email Blog: Privacy Tips, Spam Fixes and Disposable Inbox Guides</h1>
+            <div class="columns is-multiline">
+                {% for blog in blogs %}
+                    <div class="column is-12-mobile is-6-tablet is-6-desktop">
+                        <div class="card">
+                            <a class="card no-link-styles" href="/blog/{{ blog.slug }}" aria-label="{{ blog.title }}">
+                                <div class="card-image">
+                                    <figure class="image is-16by9">
+                                        <img
+                                            class="has-ratio"
+                                            src="{{ asset('uploads/images/blogs/' ~ blog.photo) }}"
+                                            alt="{{ blog.title }} photo"
+                                            style="object-fit: cover; object-position: center;"
+                                        >
+                                    </figure>
+                                </div>
+                                <div class="card-content">
+                                    <p class="title is-5">{{ blog.title }}</p>
+                                    <p class="content">{{ blog.shortDescription|raw }}</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if pages > 1 %}
+            <nav class="pagination is-centered mt-6" role="navigation" aria-label="pagination">
+                <ul class="pagination-list" style="display: flex; gap: 0.25rem; align-items: center;">
+
+                    {# Previous button #}
+                    <li>
+                        {% if page <= 1 %}
+                            <span class="pagination-previous is-disabled">Back</span>
+                        {% else %}
+                            <a class="pagination-previous" href="{{ path('app_blog', {page: page - 1}) }}">Back</a>
+                        {% endif %}
+                    </li>
+
+                    {# Page numbers #}
+                    {% for i in 1..pages %}
+                        <li>
+                            {% if i == page %}
+                                <span class="pagination-link is-current">{{ i }}</span>
+                            {% else %}
+                                <a class="pagination-link" href="{{ path('app_blog', {page: i}) }}">{{ i }}</a>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+
+                    {# Next button #}
+                    <li>
+                        {% if page >= pages %}
+                            <span class="pagination-next is-disabled">Next</span>
+                        {% else %}
+                            <a class="pagination-next" href="{{ path('app_blog', {page: page + 1}) }}">Next</a>
+                        {% endif %}
+                    </li>
+                </ul>
+            </nav>
+        {% endif %}
+    </section>
+{% endblock %}

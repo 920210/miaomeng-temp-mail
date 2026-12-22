@@ -1,0 +1,33 @@
+<footer class="footer">
+    <div class="container">
+        <div class="is-flex is-flex-direction-column is-align-items-center is-justify-content-center is-flex-direction-row-tablet is-justify-content-space-between-tablet">
+            <div class="has-text-weight-bold gold-text mb-3 mb-0-tablet">
+                <i class="fas fa-cat"></i> {{ site_name() }}
+            </div>
+
+            <nav aria-label="Footer Navigation" class="mb-3 mb-0-tablet">
+                <ul class="is-flex is-flex-wrap-wrap is-justify-content-center is-align-items-center is-justify-content-flex-start-tablet">
+                    <li class="mx-2"><a href="/">首页</a></li>
+                    <li class="is-hidden-mobile mm-muted">•</li>
+                    <li class="mx-2"><a href="/blog">博客</a></li>
+                    <li class="is-hidden-mobile mm-muted">•</li>
+                    <li class="mx-2"><a href="/privacy-policy">隐私政策</a></li>
+                    <li class="is-hidden-mobile mm-muted">•</li>
+                    <li class="mx-2"><a href="{{ path('app_contact') }}">联系</a></li>
+                    {% if admin_contact() != '' %}
+                        <li class="is-hidden-mobile mm-muted">•</li>
+                        <li class="mx-2"><a href="mailto:{{ admin_contact() }}">管理员邮箱</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+
+            <div class="has-text-centered has-text-right-tablet">
+                <small class="mm-muted">
+                    {{ 'now'|date('Y') }} © {{ site_name() }} · 基于
+                    <a href="https://github.com/kasteckis/TempFastMail" target="_blank" rel="noopener">TempFastMail</a>
+                    （GPL-3.0）二次开发
+                </small>
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}隐私政策 - {{ site_name() }}{% endblock %}
+
+{% block meta_description %}{{ site_name() }} 如何处理你的数据：免注册可用，邮件约 48 小时后自动清理，邮箱地址永久保留。{% endblock %}
+
+{% block body %}
+    <section class="section">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-8">
+                    <div class="box">
+                        <h1 class="title mm-section-title">隐私政策</h1>
+                        <p class="mm-muted">最后更新：{{ 'now'|date('Y-m-d') }}</p>
+
+                        <div class="content mt-5">
+                            <h2>我们收集什么</h2>
+                            <ul>
+                                <li>生成邮箱时记录的时间、访问 IP 与国家/地区代码（用于防滥用与统计）。</li>
+                                <li>收到的邮件内容（发件人、主题、正文与验证码）——仅用于在页面中展示给你。</li>
+                                <li>使用 LINUX DO Connect 登录时，获取你的 LINUX DO 用户 ID、用户名、昵称、头像与信任等级，用于创建/识别账号。</li>
+                            </ul>
+
+                            <h2>数据保留</h2>
+                            <ul>
+                                <li>邮件正文约保留 <strong>48 小时</strong>，到期后自动删除；重要内容请及时保存。</li>
+                                <li>邮箱地址本身<strong>不会过期</strong>，也不会被分配给其他人，可用于随时找回。</li>
+                                <li>登录用户删除私人邮箱后，邮箱会标记为已删除并停止展示；已占用的额度不返还。</li>
+                            </ul>
+
+                            <h2>公开地址与私人邮箱</h2>
+                            <p>未登录时生成的是公开临时地址，没有密码保护，任何知道地址的人都可以查看其收件箱，请勿用于银行、政务、主要社交账号等敏感场景。登录后生成的私人邮箱仅对应账号本人可查看。</p>
+
+                            <h2>第三方服务</h2>
+                            <p>本站可能使用 Cloudflare（邮件接收与安全防护）以及可选的分析服务（如管理员配置了 Google Analytics / PostHog）。邮件内容不会被出售或用于广告定向。</p>
+
+                            <h2>联系我们</h2>
+                            <p>如对隐私政策有疑问，可通过 <a href="{{ path('app_contact') }}">联系页面</a> 与管理员沟通。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

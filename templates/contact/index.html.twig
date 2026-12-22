@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}联系 - {{ site_name() }}{% endblock %}
+
+{% block meta_description %}关于 {{ site_name() }} 的问题、反馈或功能建议，欢迎联系管理员。{% endblock %}
+
+{% block body %}
+    <section class="section">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-8">
+                    <div class="box">
+                        <h1 class="title has-text-centered mm-section-title">联系</h1>
+                        <p>
+                            {{ site_name() }} 是基于开源项目
+                            <a href="https://github.com/kasteckis/TempFastMail" target="_blank" rel="noopener">TempFastMail</a>
+                            （GPL-3.0）二次开发的公益临时邮箱站点。
+                        </p>
+                        {% if admin_contact() != '' %}
+                            <p class="mt-4">管理员邮箱：<a href="mailto:{{ admin_contact() }}">{{ admin_contact() }}</a></p>
+                        {% endif %}
+                        <p class="mt-4 mm-muted">
+                            遇到收不到邮件、验证码无法识别、登录异常等问题时，请尽量附上邮箱地址、时间与截图。
+                            轻量使用，不要将本服务作为主账号邮箱；公益站点不保证永久可用。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

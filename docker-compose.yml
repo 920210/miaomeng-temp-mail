@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      target: frankenphp_prod
+    container_name: memom-temp-mail
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: prod
+      DEFAULT_URI: ${DEFAULT_URI:-http://localhost:8080}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@admin.dev}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      CENTRIFUGO_API_URL: http://centrifugo:8000/api
+      CENTRIFUGO_API_KEY: ${CENTRIFUGO_API_KEY:-change-this-to-a-random-value}
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./data/sqlite:/app/sqlite
+      - ./data/uploads:/app/public/uploads
+    depends_on:
+      - centrifugo
+
+  centrifugo:
+    image: centrifugo/centrifugo:v6
+    container_name: memom-temp-mail-centrifugo
+    restart: unless-stopped
+    environment:
+      CENTRIFUGO_HTTP_API_KEY: ${CENTRIFUGO_API_KEY:-change-this-to-a-random-value}
+      CENTRIFUGO_CLIENT_ALLOWED_ORIGINS: "*"
+      CENTRIFUGO_CLIENT_ALLOW_ANONYMOUS_CONNECT_WITHOUT_TOKEN: "true"
+      CENTRIFUGO_CHANNEL_NAMESPACES: '[{"name":"email-box","presence":true,"allow_subscribe_for_client":true,"allow_subscribe_for_anonymous":true}]'
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535

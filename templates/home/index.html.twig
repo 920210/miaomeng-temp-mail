@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ site_name() }} - 免费临时邮箱 · 验证码一键复制{% endblock %}
+
+{% block meta_description %}{{ site_name() }}：打开即用的免费临时邮箱，无需注册，自动识别验证码并支持一键复制；地址永久保留，登录后还可拥有 {{ account.quotaLimit }} 个私人专属邮箱。{% endblock %}
+
+{% block body %}
+    <section class="hero is-dark mm-hero">
+        <div class="hero-body">
+            <div class="container">
+                <div class="mm-overline">MEMOM · TEMP MAIL</div>
+                <h1 class="mm-title">{{ site_name() }}</h1>
+                <p class="mm-subtitle">{{ site_tagline() }} <span class="gold-text">· 免费临时邮箱，收件即用，地址永不过期</span></p>
+
+                {% if loginError is not null %}
+                    <div class="mm-alert mm-alert-error mm-login-error">{{ loginError }}</div>
+                {% endif %}
+
+                <div {{ react_component('EmailGenerator', { isPremium: isPremium, domains: domains, account: account }) }}>
+                    {% include 'home/generator_placeholder.html.twig' %}
+                </div>
+
+                <div class="mm-features">
+                    <span class="mm-feature-pill"><i class="fas fa-bolt"></i> 验证码自动提取</span>
+                    <span class="mm-feature-pill"><i class="fas fa-infinity"></i> 地址永不过期</span>
+                    <span class="mm-feature-pill"><i class="fas fa-lock"></i> 私人收件箱</span>
+                    <span class="mm-feature-pill"><i class="fas fa-mouse-pointer"></i> 一键复制验证码</span>
+                    <span class="mm-feature-pill"><i class="fas fa-gift"></i> 免注册 · 免费用</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div {{ react_component('EmailInbox') }}>
+        {% include 'home/inbox_placeholder.html.twig' %}
+    </div>
+
+    <section class="section pt-0">
+        <div class="container">
+            <div class="mm-section-card">
+                <h2 class="title is-4 has-text-centered mm-section-title">三步拿到验证码</h2>
+                <p class="has-text-centered mm-muted">无需账号、无需表单，打开页面就有地址。</p>
+                <div class="mm-steps">
+                    <div class="mm-step">
+                        <div class="mm-step-num">01</div>
+                        <h3>复制地址</h3>
+                        <p>打开页面即自动生成唯一地址；不满意可以点「换一个地址」。</p>
+                    </div>
+                    <div class="mm-step">
+                        <div class="mm-step-num">02</div>
+                        <h3>填到任何网站</h3>
+                        <p>把地址粘贴到需要邮箱的站点或 App，收件箱会自动刷新。</p>
+                    </div>
+                    <div class="mm-step">
+                        <div class="mm-step-num">03</div>
+                        <h3>拿走验证码</h3>
+                        <p>系统自动识别验证码并醒目展示，点一下即可复制。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+    {% include 'components/faq.html.twig' %}
+{% endblock %}

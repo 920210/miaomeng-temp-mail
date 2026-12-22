@@ -1,0 +1,31 @@
+<div id="cookie-popup" class="cookie-popup box">
+    <h4 class="title is-5 mb-2 mm-section-title">我们重视你的隐私</h4>
+    <p class="mb-3 mm-muted">
+        本站使用 Cookie 与本地存储来记住你的邮箱地址并改善使用体验。同意后可能用于统计分析与广告个性化，
+        详情见 <a href="/privacy-policy" target="_blank">隐私政策</a>。
+    </p>
+    <button class="button is-primary is-fullwidth mb-2" onclick="acceptCookies()">同意</button>
+    <button class="button is-light is-fullwidth" onclick="rejectCookies()">全部拒绝</button>
+</div>
+<style>
+    .cookie-popup {
+        position: fixed;
+        bottom: 1rem;
+        left: 1rem;
+        right: 1rem;
+        max-width: 360px;
+        z-index: 9999;
+        display: none;
+    }
+    @media (min-width: 769px) {
+        .cookie-popup { right: auto; bottom: 1.5rem; left: 1.5rem; }
+    }
+</style>
+<script>
+    const COOKIE_KEY = 'cookie_consent';
+    function acceptCookies() { localStorage.setItem(COOKIE_KEY, 'accepted'); hidePopup(); }
+    function rejectCookies() { localStorage.setItem(COOKIE_KEY, 'rejected'); hidePopup(); }
+    function hidePopup() { document.getElementById('cookie-popup').style.display = 'none'; }
+    function showPopupIfNeeded() { if (!localStorage.getItem(COOKIE_KEY)) { document.getElementById('cookie-popup').style.display = 'block'; } }
+    document.addEventListener('DOMContentLoaded', showPopupIfNeeded);
+</script>
